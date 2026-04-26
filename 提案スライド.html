@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>提案資料｜税理士事務所様</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #09090f;
+  --surface: #111118;
+  --card:    #17171f;
+  --border:  #2a2a38;
+  --blue:    #4f8ef7;
+  --cyan:    #22d3ee;
+  --green:   #34d399;
+  --amber:   #fbbf24;
+  --red:     #f87171;
+  --purple:  #a78bfa;
+  --text:    #f0f0f8;
+  --muted:   #7c7c9a;
+  --W: 1200px;
+  --H: 675px;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  background: #05050a;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-family: 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', sans-serif;
+  overflow: hidden;
+  color: var(--text);
+}
+
+/* ═══ DECK ═══ */
+.deck {
+  position: relative;
+  width: var(--W); height: var(--H);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 48px 120px rgba(0,0,0,.9), 0 0 0 1px rgba(255,255,255,.05);
+  transform-origin: top center;
+}
+
+/* ═══ SLIDE BASE ═══ */
+.slide {
+  position: absolute; inset: 0;
+  background: var(--bg);
+  display: flex; flex-direction: column;
+  opacity: 0;
+  transform: translateX(100px) scale(.98);
+  transition: opacity .5s cubic-bezier(.22,1,.36,1),
+              transform .5s cubic-bezier(.22,1,.36,1);
+  pointer-events: none;
+}
+.slide.active { opacity: 1; transform: none; pointer-events: auto; }
+.slide.prev   { opacity: 0; transform: translateX(-100px) scale(.98); }
+
+/* ═══ SHARED COMPONENTS ═══ */
+.chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+  color: var(--muted); text-transform: uppercase;
+}
+.chip-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--blue); flex-shrink: 0;
+}
+.ttl {
+  font-size: 28px; font-weight: 800;
+  line-height: 1.25; letter-spacing: -.4px;
+}
+.sub {
+  font-size: 13px; color: var(--muted); line-height: 1.7;
+}
+.grow { flex: 1; min-height: 0; }
+.row  { display: flex; gap: 14px; }
+.col  { display: flex; flex-direction: column; gap: 14px; }
+
+/* ═══════════════════════════════════════
+   S1 — COVER
+═══════════════════════════════════════ */
+#s1 {
+  flex-direction: row;
+  background: linear-gradient(135deg, #09090f 0%, #0d0d1a 100%);
+}
+#s1 .left {
+  flex: 1; display: flex; flex-direction: column;
+  justify-content: center; padding: 64px 56px;
+}
+#s1 .right {
+  width: 420px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+#s1 .right-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg,
+    rgba(79,142,247,.12) 0%,
+    rgba(167,139,250,.08) 50%,
+    rgba(34,211,238,.06) 100%);
+}
+#s1 .right-num {
+  font-size: 200px; font-weight: 900;
+  color: rgba(255,255,255,.04);
+  line-height: 1; letter-spacing: -8px;
+  position: relative; z-index: 1;
+  user-select: none;
+}
+#s1 .right-badge {
+  position: absolute; z-index: 2;
+  background: rgba(79,142,247,.15);
+  border: 1px solid rgba(79,142,247,.3);
+  border-radius: 12px; padding: 16px 24px;
+  text-align: center;
+}
+#s1 .right-badge .n {
+  font-size: 52px; font-weight: 900; color: var(--blue); line-height: 1;
+}
+#s1 .right-badge .u {
+  font-size: 14px; color: var(--muted); margin-top: 4px;
+}
+#s1 .tag {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  color: var(--blue);
+  border: 1px solid rgba(79,142,247,.3);
+  padding: 5px 14px; border-radius: 99px;
+  display: inline-block; margin-bottom: 28px; width: fit-content;
+}
+#s1 .main {
+  font-size: 56px; font-weight: 900; line-height: 1.08;
+  letter-spacing: -2px; margin-bottom: 18px;
+}
+#s1 .main .hi { color: var(--blue); }
+#s1 .caption {
+  font-size: 15px; color: var(--muted); line-height: 1.65;
+  margin-bottom: 40px; max-width: 400px;
+}
+#s1 .meta {
+  display: flex; gap: 24px; flex-wrap: wrap;
+  font-size: 12px; color: var(--muted);
+}
+#s1 .meta span { display: flex; align-items: center; gap: 6px; }
+#s1 .meta strong { color: var(--text); }
+#s1 .vline {
+  position: absolute; top: 0; bottom: 0; left: 0; width: 3px;
+  background: linear-gradient(180deg, var(--blue), var(--purple), var(--cyan));
+}
+
+/* ═══════════════════════════════════════
+   S2/S3 — GOAL / CURRENT（共通KPIレイアウト）
+═══════════════════════════════════════ */
+.kpi-slide { padding: 36px 52px 30px; }
+.kpi-slide .kpi-grid {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 16px;
+  flex: 1; min-height: 0;
+}
+.kpi-card {
+  border-radius: 14px; padding: 28px 24px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  gap: 8px; border: 1px solid var(--border);
+  background: var(--card);
+}
+.kpi-card.ok     { border-color: rgba(52,211,153,.3); background: rgba(52,211,153,.05); }
+.kpi-card.bad    { border-color: rgba(248,113,113,.3); background: rgba(248,113,113,.05); }
+.kpi-card.warn   { border-color: rgba(251,191,36,.3);  background: rgba(251,191,36,.05); }
+.kpi-card .val {
+  font-size: 56px; font-weight: 900; line-height: 1; letter-spacing: -2px;
+}
+.kpi-card.ok   .val { color: var(--green); }
+.kpi-card.bad  .val { color: var(--red); }
+.kpi-card.warn .val { color: var(--amber); }
+.kpi-card .unit { font-size: 18px; font-weight: 600; }
+.kpi-card.ok   .unit { color: var(--green); }
+.kpi-card.bad  .unit { color: var(--red); }
+.kpi-card.warn .unit { color: var(--amber); }
+.kpi-card .name { font-size: 13px; color: var(--muted); }
+.kpi-foot {
+  margin-top: 14px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 13px; line-height: 1.65;
+}
+.kpi-foot.blue  { background: rgba(79,142,247,.08); border-left: 3px solid var(--blue); color: var(--muted); }
+.kpi-foot.red   { background: rgba(248,113,113,.07); border: 1px solid rgba(248,113,113,.2); color: var(--text); }
+.kpi-foot strong { color: var(--red); }
+
+/* ═══════════════════════════════════════
+   S4 — PROBLEM
+═══════════════════════════════════════ */
+#s4 { padding: 36px 52px 30px; }
+#s4 .bridge {
+  background: rgba(79,142,247,.07);
+  border: 1px solid rgba(79,142,247,.2);
+  border-radius: 12px; padding: 16px 22px;
+  font-size: 14px; line-height: 1.75;
+  margin-bottom: 16px;
+}
+#s4 .bridge em { color: var(--blue); font-style: normal; font-weight: 700; }
+#s4 .ev-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  flex: 1; min-height: 0;
+}
+#s4 .ev {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 0 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+#s4 .ev-n {
+  flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(248,113,113,.15); color: var(--red);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 900;
+}
+#s4 .ev p { font-size: 13px; line-height: 1.65; }
+#s4 .ev p strong { color: var(--blue); font-weight: 700; }
+
+/* ═══════════════════════════════════════
+   S5 — SOLUTION
+═══════════════════════════════════════ */
+#s5 { padding: 36px 52px 30px; }
+#s5 .pairs { display: flex; flex-direction: column; gap: 12px; flex: 1; min-height: 0; }
+#s5 .pair  {
+  display: grid; grid-template-columns: 1fr 44px 1fr;
+  align-items: stretch; flex: 1;
+}
+#s5 .pcard {
+  border-radius: 12px; padding: 20px 24px;
+  display: flex; flex-direction: column; justify-content: center; gap: 5px;
+}
+#s5 .problem { background: rgba(248,113,113,.05); border: 1px solid rgba(248,113,113,.2); }
+#s5 .solution{ background: rgba(52,211,153,.05);  border: 1px solid rgba(52,211,153,.2); }
+#s5 .phead { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; }
+#s5 .problem  .phead { color: var(--red); }
+#s5 .solution .phead { color: var(--green); }
+#s5 .pname { font-size: 16px; font-weight: 700; }
+#s5 .pdesc { font-size: 12px; color: var(--muted); line-height: 1.55; }
+#s5 .arr {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: var(--border);
+}
+
+/* ═══════════════════════════════════════
+   S6 — IMPACT
+═══════════════════════════════════════ */
+#s6 { padding: 36px 52px 30px; }
+#s6 .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; min-height: 0; }
+#s6 .bcol {
+  border-radius: 14px; padding: 24px 28px;
+  display: flex; flex-direction: column;
+}
+#s6 .before { background: rgba(248,113,113,.05); border: 1px solid rgba(248,113,113,.2); }
+#s6 .after  { background: rgba(52,211,153,.05);  border: 1px solid rgba(52,211,153,.2); }
+#s6 .bhead {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  margin-bottom: 18px; display: flex; align-items: center; gap: 8px;
+}
+#s6 .before .bhead { color: var(--red); }
+#s6 .after  .bhead { color: var(--green); }
+#s6 .bitem {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 14px; line-height: 1.7;
+  padding: 13px 0; border-bottom: 1px solid var(--border);
+  flex: 1;
+}
+#s6 .bitem:last-child { border-bottom: none; }
+#s6 .bitem .ico { flex-shrink: 0; font-size: 14px; margin-top: 4px; }
+#s6 .after .hi { color: var(--green); font-weight: 700; }
+
+/* ═══════════════════════════════════════
+   S7 — NEXT STEP
+═══════════════════════════════════════ */
+#s7 { padding: 36px 52px 30px; }
+#s7 .steps { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; flex: 1; min-height: 0; }
+#s7 .step {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 26px 22px;
+  display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+}
+#s7 .step::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+}
+#s7 .st1::before { background: linear-gradient(90deg, var(--red), var(--amber)); }
+#s7 .st2::before { background: linear-gradient(90deg, var(--amber), var(--blue)); }
+#s7 .st3::before { background: linear-gradient(90deg, var(--blue), var(--green)); }
+#s7 .sn { font-size: 10px; font-weight: 700; letter-spacing: 2px; margin-bottom: 10px; margin-top: 2px; }
+#s7 .st1 .sn { color: var(--red); }
+#s7 .st2 .sn { color: var(--amber); }
+#s7 .st3 .sn { color: var(--green); }
+#s7 .sh { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+#s7 .sb { font-size: 13px; color: var(--muted); line-height: 1.7; flex: 1; }
+#s7 .st {
+  margin-top: 16px; font-size: 10px; font-weight: 700;
+  padding: 4px 12px; border-radius: 99px; width: fit-content;
+}
+#s7 .st1 .st { background: rgba(248,113,113,.12); color: var(--red); }
+#s7 .st2 .st { background: rgba(251,191,36,.12);  color: var(--amber); }
+#s7 .st3 .st { background: rgba(52,211,153,.12);  color: var(--green); }
+#s7 .foot {
+  margin-top: 14px; padding: 12px 18px;
+  background: rgba(79,142,247,.07);
+  border: 1px solid rgba(79,142,247,.18);
+  border-radius: 10px; font-size: 12px; color: var(--muted); line-height: 1.6;
+}
+#s7 .foot strong { color: var(--blue); }
+
+/* ═══ NAV ═══ */
+.nav {
+  display: flex; align-items: center; gap: 14px; margin-top: 16px;
+}
+.nb {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  color: #fff; font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s;
+}
+.nb:hover { background: rgba(255,255,255,.12); }
+.nb:disabled { opacity: .25; cursor: default; }
+.dots { display: flex; gap: 6px; align-items: center; }
+.d {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(255,255,255,.2); cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.d.on { background: var(--blue); transform: scale(1.4); }
+.nc { font-size: 12px; color: var(--muted); min-width: 36px; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- ══════════════════
+       S1: 表紙
+  ══════════════════ -->
+  <div class="slide active" id="s1">
+    <div class="vline"></div>
+    <div class="left">
+      <div class="tag">税理士事務所様　整理資料</div>
+      <div class="main">仕組みを変えれば、<br>時間は<span class="hi">戻ってくる</span>。</div>
+      <div class="caption">毎月繰り返される業務の負担。<br>その本質的な原因と、解決の道筋を整理しました。</div>
+      <div class="meta">
+        <span>📋 顧問先 <strong>60社</strong></span>
+        <span>👥 所長＋スタッフ <strong>3名</strong></span>
+        <span>📅 <strong>2026年4月26日</strong></span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="right-bg"></div>
+      <div class="right-badge">
+        <div class="n">160</div>
+        <div class="u">時間/月 — 取り戻せる時間</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════
+       S2: Goal
+  ══════════════════ -->
+  <div class="slide kpi-slide" id="s2">
+    <div class="chip" style="margin-bottom:10px"><span class="chip-dot"></span>GOAL — 目指す状態</div>
+    <div class="ttl" style="margin-bottom:6px">資料が期日に揃い、本来業務に集中できる事務所</div>
+    <div class="sub" style="margin-bottom:18px">60社全社から資料が期日通りに届き、スタッフが顧問業務に専念できる状態。</div>
+    <div class="kpi-grid grow">
+      <div class="kpi-card ok">
+        <div class="val">50<span class="unit">社以上</span></div>
+        <div class="name">期限内提出社数</div>
+      </div>
+      <div class="kpi-card ok">
+        <div class="val">0<span class="unit">時間</span></div>
+        <div class="name">催促専任工数/月</div>
+      </div>
+      <div class="kpi-card ok">
+        <div class="val">5<span class="unit">時間以下</span></div>
+        <div class="name">手入力・修正工数/月</div>
+      </div>
+    </div>
+    <div class="kpi-foot blue">
+      この状態を実現することで、スタッフ1名分（月160時間超）の工数が顧問業務に戻ります。
+    </div>
+  </div>
+
+  <!-- ══════════════════
+       S3: Current
+  ══════════════════ -->
+  <div class="slide kpi-slide" id="s3">
+    <div class="chip" style="margin-bottom:10px"><span class="chip-dot" style="background:var(--red)"></span>CURRENT — 現状</div>
+    <div class="ttl" style="margin-bottom:6px">60社中50社が、今月も遅れている</div>
+    <div class="sub" style="margin-bottom:18px">期限通りに届くのは10社のみ。残り50社には毎月複数回の連絡が必要で、工数が失われ続けている。</div>
+    <div class="kpi-grid grow">
+      <div class="kpi-card bad">
+        <div class="val">10<span class="unit">社</span></div>
+        <div class="name">期限内提出社数</div>
+      </div>
+      <div class="kpi-card bad">
+        <div class="val">160<span class="unit">時間以上</span></div>
+        <div class="name">専任工数/月</div>
+      </div>
+      <div class="kpi-card warn">
+        <div class="val">数十<span class="unit">時間</span></div>
+        <div class="name">手入力・修正工数/月</div>
+      </div>
+    </div>
+    <div class="kpi-foot red">
+      📌 届く資料の形式は<strong>紙・PDF・写真とバラバラ</strong>。すべて手入力のためミスが頻発し、月次のやり直しが常態化している。
+    </div>
+  </div>
+
+  <!-- ══════════════════
+       S4: Problem
+  ══════════════════ -->
+  <div class="slide" id="s4">
+    <div class="chip" style="margin-bottom:10px"><span class="chip-dot" style="background:var(--red)"></span>PROBLEM — 本当の課題</div>
+    <div class="ttl" style="margin-bottom:6px">問題は「報告書」ではなく、「資料が届かない構造」</div>
+    <div class="bridge">
+      最初のご相談は<em>「月次報告書のAI自動作成」</em>でした。しかし現状を分析すると、<em>「資料が届かない」</em>ことが本当のボトルネックだと見えてきました。報告書作成は30分/社で完了します。
+    </div>
+    <div class="ev-grid grow">
+      <div class="ev">
+        <div class="ev-n">1</div>
+        <p>60社中50社が毎月遅延。<strong>期限内提出率はわずか16.7%</strong></p>
+      </div>
+      <div class="ev">
+        <div class="ev-n">2</div>
+        <p>スタッフ1名・<strong>月160時間超が連絡業務だけ</strong>に費やされている</p>
+      </div>
+      <div class="ev">
+        <div class="ev-n">3</div>
+        <p>紙・PDF・写真が混在し、<strong>手入力ミスによるやり直し</strong>が頻発</p>
+      </div>
+      <div class="ev">
+        <div class="ev-n">4</div>
+        <p>報告書作成は<strong>全体工数の2〜3%</strong>。AI化の恩恵は限定的</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════
+       S5: Solution
+  ══════════════════ -->
+  <div class="slide" id="s5">
+    <div class="chip" style="margin-bottom:10px"><span class="chip-dot" style="background:var(--green)"></span>SOLUTION — 解決の方向性</div>
+    <div class="ttl" style="margin-bottom:6px">川上から直す、3段階のアプローチ</div>
+    <div class="sub" style="margin-bottom:16px">資料回収 → 入力 → 報告書の順で整える。仕組みが先、自動化は後。</div>
+    <div class="pairs grow">
+      <div class="pair">
+        <div class="pcard problem">
+          <div class="phead">課題 ①</div>
+          <div class="pname">資料が期日通りに届かない</div>
+          <div class="pdesc">50社が毎月遅延。連絡対応が常態化している</div>
+        </div>
+        <div class="arr">→</div>
+        <div class="pcard solution">
+          <div class="phead">解決策 ①</div>
+          <div class="pname">提出の仕組みと窓口を設計する</div>
+          <div class="pdesc">LINEフォーム＋期限ルールの文書化。今日から着手できる</div>
+        </div>
+      </div>
+      <div class="pair">
+        <div class="pcard problem">
+          <div class="phead">課題 ②</div>
+          <div class="pname">手入力ミスでやり直しが頻発する</div>
+          <div class="pdesc">紙・PDF・写真が混在し、全て手作業で入力している</div>
+        </div>
+        <div class="arr">→</div>
+        <div class="pcard solution">
+          <div class="phead">解決策 ②</div>
+          <div class="pname">OCR・自動仕訳AIで入力を自動化</div>
+          <div class="pdesc">freee等の自動仕訳を1〜2社で試験導入してから展開する</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════
+       S6: Impact
+  ══════════════════ -->
+  <div class="slide" id="s6">
+    <div class="chip" style="margin-bottom:10px"><span class="chip-dot" style="background:var(--purple)"></span>IMPACT — 変化のイメージ</div>
+    <div class="ttl" style="margin-bottom:18px">仕組みが変わると、事務所はこう変わる</div>
+    <div class="ba grow">
+      <div class="bcol before">
+        <div class="bhead">✕　BEFORE（現状）</div>
+        <div class="bitem"><span class="ico">✕</span><span>50社に毎月複数回、連絡をかけ続けている</span></div>
+        <div class="bitem"><span class="ico">✕</span><span>スタッフ1名が連絡専任。本来業務に手が回らない</span></div>
+        <div class="bitem"><span class="ico">✕</span><span>手入力ミスで月次のやり直しが常態化している</span></div>
+      </div>
+      <div class="bcol after">
+        <div class="bhead">✓　AFTER（目指す状態）</div>
+        <div class="bitem"><span class="ico">✓</span><span>期限内提出が <span class="hi">10社 → 50社以上</span> に改善される</span></div>
+        <div class="bitem"><span class="ico">✓</span><span>連絡工数ゼロ。<span class="hi">月160時間</span>がスタッフの本来業務に戻る</span></div>
+        <div class="bitem"><span class="ico">✓</span><span>自動仕訳でミスが消え、やり直しがなくなる</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════
+       S7: Next Step
+  ══════════════════ -->
+  <div class="slide" id="s7">
+    <div class="chip" style="margin-bottom:10px"><span class="chip-dot" style="background:var(--green)"></span>NEXT STEP — はじめの一歩</div>
+    <div class="ttl" style="margin-bottom:6px">まず「届く入口」を一緒に作る</div>
+    <div class="sub" style="margin-bottom:18px">大きな自動化より先に、資料が届く流れを整える。小さく始めて、確実に変えていく。</div>
+    <div class="steps grow">
+      <div class="step st1">
+        <div class="sn">STEP 1</div>
+        <div class="sh">提出窓口を1本化する</div>
+        <div class="sb">LINEやGoogleフォームで写真・PDFを受け取れる専用窓口を作る。今日から着手できる最初の一歩。</div>
+        <div class="st">即実施</div>
+      </div>
+      <div class="step st2">
+        <div class="sn">STEP 2</div>
+        <div class="sh">提出ルールを1枚で伝える</div>
+        <div class="sb">期限・方法を記載した案内文を整理し、全60社に送付する。</div>
+        <div class="st">1〜2ヶ月後</div>
+      </div>
+      <div class="step st3">
+        <div class="sn">STEP 3</div>
+        <div class="sh">自動仕訳ツールを試験導入</div>
+        <div class="sb">OCRを1〜2社で試し、効果を確認してから全社に展開する。</div>
+        <div class="st">3〜6ヶ月後</div>
+      </div>
+    </div>
+    <div class="foot">
+      💡 <strong>報告書のAI自動生成</strong>は、この3ステップが整った後が最も効果を発揮するタイミングです。
+    </div>
+  </div>
+
+</div><!-- /deck -->
+
+<div class="nav">
+  <button class="nb" id="bp" onclick="go(cur-1)" disabled>‹</button>
+  <div class="dots" id="dots"></div>
+  <button class="nb" id="bn" onclick="go(cur+1)">›</button>
+  <div class="nc" id="nc">1 / 7</div>
+</div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const N = slides.length;
+  let cur = 0;
+
+  const dotsEl = document.getElementById('dots');
+  const bp = document.getElementById('bp');
+  const bn = document.getElementById('bn');
+  const nc = document.getElementById('nc');
+
+  // ドット生成
+  for (let i = 0; i < N; i++) {
+    const d = document.createElement('div');
+    d.className = 'd' + (i === 0 ? ' on' : '');
+    d.onclick = () => go(i);
+    dotsEl.appendChild(d);
+  }
+
+  function go(n) {
+    n = Math.max(0, Math.min(N - 1, n));
+    if (n === cur) return;
+    slides[cur].classList.remove('active');
+    slides[cur].classList.add('prev');
+    setTimeout(() => slides[cur].classList.remove('prev'), 500);
+    cur = n;
+    slides[cur].classList.add('active');
+    dotsEl.querySelectorAll('.d').forEach((d, i) => d.classList.toggle('on', i === cur));
+    bp.disabled = cur === 0;
+    bn.disabled = cur === N - 1;
+    nc.textContent = (cur + 1) + ' / ' + N;
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(cur + 1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')  go(cur - 1);
+  });
+
+  // レスポンシブスケーリング
+  function resize() {
+    const scale = Math.min(
+      1,
+      (window.innerWidth - 24) / 1200,
+      (window.innerHeight - 80) / 675
+    );
+    const deck = document.getElementById('deck');
+    deck.style.transform = `scale(${scale})`;
+    deck.style.marginBottom = (scale - 1) * 675 + 'px';
+  }
+  window.addEventListener('resize', resize);
+  resize();
+</script>
+</body>
+</html>
